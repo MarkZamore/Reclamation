@@ -1,5 +1,6 @@
 """Add the pack-owned controls and multiplayer menu assets to a verified release."""
 import argparse
+from io import BytesIO
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -69,6 +70,13 @@ def verify_warning(manifest, assets, policy_revision=None):
     contents = read_zip(assets, matches[0], [WARNING_JAR])
     if pin(contents[WARNING_JAR]) != {key: expected[key] for key in ("sizeBytes", "sha256")}:
         raise ValueError("Release multiplayer warning helper differs from the fixed policy")
+
+    with zipfile.ZipFile(BytesIO(contents[WARNING_JAR])) as jar:
+        pack = json.loads(jar.read("pack.mcmeta"))["pack"]
+        if pack.get("pack_format") != 15 or not pack.get("description"):
+            raise ValueError("Invalid multiplayer resource pack metadata for Minecraft 1.20.1")
+        if any(name.endswith(".mixins.json") for name in jar.namelist()):
+            raise ValueError("The multiplayer helper must use the Forge screen event")
 
 
 def stage(manifest_path, assets, output):

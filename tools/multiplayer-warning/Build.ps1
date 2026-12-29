@@ -19,6 +19,6 @@ javac --release 17 -encoding UTF-8 -proc:none -classpath $classpath -d $classes.
 if ($LASTEXITCODE) { throw 'Forge helper compilation failed' }
 $output = Join-Path $PSScriptRoot '../../mods/reclamation-multiplayer-1.0.1.jar'
 jar --create --file $output --no-manifest --date 1980-01-01T00:00:02Z `
-    -C $classes.FullName lanmc -C "$source/resources" META-INF/mods.toml
+    -C $classes.FullName lanmc -C "$source/resources" META-INF/mods.toml -C "$source/resources" pack.mcmeta
 if ($LASTEXITCODE) { throw 'Forge helper packaging failed' }
 Get-FileHash -LiteralPath $output
