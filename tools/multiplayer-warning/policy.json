@@ -5,8 +5,8 @@
     "version": "47.4.0"
   },
   "name": "Reclamation Multiplayer",
-  "version": "1.0.0",
-  "path": "mods/reclamation-multiplayer-1.0.0.jar",
-  "sizeBytes": 2772,
-  "sha256": "591c7feda6f2bddc7629b601c1d978b52427d5927333cb0d3d9f8ad8a1551904"
+  "version": "1.0.1",
+  "path": "mods/reclamation-multiplayer-1.0.1.jar",
+  "sizeBytes": 2203,
+  "sha256": "6995b4432417cefb5ef5572d1a991d7ffac29c0473b21b57b3b12a92fbdf1027"
 }

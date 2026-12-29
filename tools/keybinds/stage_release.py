@@ -11,7 +11,8 @@ from build_preset import PACK, PRESET, render
 
 PRESET_PATH = "launcher/controls-preset.txt"
 MANIFEST = "pack-manifest.json"
-WARNING_JAR = "mods/reclamation-multiplayer-1.0.0.jar"
+RETIRED_JAR = "mods/reclamation-multiplayer-1.0.0.jar"
+WARNING_JAR = "mods/reclamation-multiplayer-1.0.1.jar"
 WARNING_ID = "reclamation_multiplayer"
 WARNING_POLICY = "tools/multiplayer-warning/policy.json"
 
@@ -60,7 +61,7 @@ def verify_warning(manifest, assets, policy_revision=None):
         raise ValueError("Review the multiplayer warning policy for the new platform")
     expected = {key: policy[key] for key in ("path", "sizeBytes", "sha256")}
     files = [row for row in manifest["files"] if row["path"] == WARNING_JAR]
-    if files != [expected]:
+    if files != [expected] or any(row["path"] == RETIRED_JAR for row in manifest["files"]):
         raise ValueError("Release is missing its pinned multiplayer warning policy")
     matches = [row for row in manifest["assets"] if WARNING_JAR in row["covers"]]
     if len(matches) != 1 or matches[0]["covers"] != [WARNING_JAR]:
@@ -80,7 +81,7 @@ def stage(manifest_path, assets, output):
     revision = git("rev-parse", "HEAD").decode().strip()
     changed = git("diff", "--name-only", previous, revision).decode().splitlines()
     if (previous != revision and not changed) or any(
-        path not in {PRESET_PATH, WARNING_JAR, "README.md", ".gitattributes", "tools/qa-public-497.json",
+        path not in {PRESET_PATH, WARNING_JAR, RETIRED_JAR, "README.md", ".gitattributes", "tools/qa-public-497.json",
                      "library/loaded-mods.json", "library/mod-pages.json", "tools/prepare_release.py"}
         and not path.startswith(("tools/keybinds/", "tools/multiplayer-warning/"))
         for path in changed
@@ -94,6 +95,7 @@ def stage(manifest_path, assets, output):
     if any(manifest[key] != policy[key] for key in ("minecraftVersion", "loader")):
         raise ValueError("Review the multiplayer warning policy for the new platform")
     rows = {row["path"]: row for row in manifest["files"]}
+    rows.pop(RETIRED_JAR, None)
     launcher = next(row for row in manifest["assets"] if "launcher/jvm-args.txt" in row["covers"])
     contents = read_zip(assets, launcher, launcher["covers"])
     for name, data in contents.items():
@@ -137,7 +139,7 @@ def stage(manifest_path, assets, output):
     library_next["revision"] = revision
     manifest["files"] = [rows[path] for path in sorted(rows)]
     manifest["assets"] = sorted(
-        [row for row in manifest["assets"] if row != launcher and WARNING_JAR not in row["covers"]]
+        [row for row in manifest["assets"] if row != launcher and not {WARNING_JAR, RETIRED_JAR}.intersection(row["covers"])]
         + [launcher_next, warning_next],
         key=lambda row: row["name"],
     )

@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="reclamation_multiplayer"
-version="1.0.0"
+version="1.0.1"
 displayName="Reclamation Multiplayer"
 displayURL="https://github.com/MarkZamore/Reclamation"
 displayTest="IGNORE_ALL_VERSION"

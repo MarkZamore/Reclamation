@@ -5,25 +5,22 @@ TitleScreen читает skipMultiplayerWarning в обработчике шта
 и выбирает SafetyScreen или JoinMultiplayerScreen. Исходная сборка не
 включает штатный флаг пропуска.
 
-Клиентский Mixin Reclamation Multiplayer 1.0.0 подставляет значение true
-при единственном чтении штатного флага в обработчике этой кнопки. Поле
-Options и options.txt не меняются. Проверка доступности кнопки для
-аккаунта, экран Realms и отдельные уведомления No Chat Reports остаются
-в своих исходных путях. Мод не регистрирует сетевых каналов.
+Версия 1.0.0 останавливала загрузку с InjectionError (0/1) в TitleScreen.
+В версии 1.0.1 клиентский обработчик Forge ScreenEvent.Opening заменяет
+SafetyScreen на JoinMultiplayerScreen с возвратом на предыдущий экран.
+Миксинов нет. Options и options.txt не меняются. Проверки аккаунта,
+Realms и уведомления No Chat Reports сохраняются.
 
-Названия методов закреплены по Forge 47.4.0. При смене Minecraft или
-Forge проверьте байткод штатного обработчика, единственную точку внедрения
-и поддерживаемую матрицу в mods.toml. Проверьте запуск без options.txt и
-запуск поверх существующего профиля, где skipMultiplayerWarning:false.
-Кнопка в обоих случаях должна открывать JoinMultiplayerScreen, а значение
-параметра в памяти должно остаться false.
+При обновлении проверьте загрузку до главного меню и переход к списку
+серверов с skipMultiplayerWarning:false. В mods должна быть только одна
+версия дополнения. При смене Forge проверьте событие и зависимости mods.toml.
 
 Сборка из рабочего репозитория:
 
     pwsh -File tools/multiplayer-warning/Build.ps1 -Libraries <shared-libraries> -WorkDirectory <isolated-build-directory>
 
 Каталог WorkDirectory должен быть выделен внутри текущего стенда QA.
-На выходе получается mods/reclamation-multiplayer-1.0.0.jar. Обновление
+На выходе получается mods/reclamation-multiplayer-1.0.1.jar. Обновление
 включается в манифест при штатной подготовке небольших дополнений через
 tools/keybinds/stage_release.py. Проверьте размер, SHA-256 и член архива
 по свежему манифесту pack-latest.
