@@ -124,16 +124,18 @@ def stage(manifest_path, assets, output):
     if pin(warning) != {key: policy[key] for key in ("sizeBytes", "sha256")}:
         raise ValueError("Source JAR differs from the fixed multiplayer warning policy")
     pages = json.loads(git("show", f"{revision}:library/mod-pages.json"))
-    old_count = sum(row["isLoadedMod"] for row in metadata["mods"])
+    old_count = sum(row["isLoadedMod"] for row in metadata["mods"] + metadata.get("technicalMods", []))
     if old_count != manifest["modCount"]:
         raise ValueError("Old release mod count does not match its library")
     metadata["mods"] = [row for row in metadata["mods"] if row["id"] != WARNING_ID]
-    metadata["mods"].append({
+    technical = metadata.setdefault("technicalMods", [])
+    metadata["technicalMods"] = [row for row in technical if row["id"] != WARNING_ID]
+    metadata["technicalMods"].append({
         "id": WARNING_ID, "name": policy["name"], "version": policy["version"],
         "isLoadedMod": True, "websiteUrl": pages[WARNING_ID], "websiteAvailable": True,
         "parentId": None, "isLibrary": False,
     })
-    manifest["modCount"] = sum(row["isLoadedMod"] for row in metadata["mods"])
+    manifest["modCount"] = sum(row["isLoadedMod"] for row in metadata["mods"] + metadata.get("technicalMods", []))
     rows[WARNING_JAR] = {"path": WARNING_JAR, **pin(warning)}
     card["library.json"] = json.dumps(metadata, ensure_ascii=False).encode("utf-8")
 
