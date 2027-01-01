@@ -11,8 +11,8 @@
     },
     {
       "path": "launcher/jvm-args.txt",
-      "sizeBytes": 111,
-      "sha256": "6d1dd3ea430f376463bda0836f9b2cdcb5ee6d032c17b1fdf9100b647d5323d2"
+      "sizeBytes": 184,
+      "sha256": "3bbbc0800ac5d49989efcf7fe9963c46c4652d02b727e942ec3013948c82687c"
     }
   ],
   "supportFiles": [
@@ -20,6 +20,11 @@
       "path": "config/lanminecraft/experimental-world-confirmation.jar",
       "sizeBytes": 385299,
       "sha256": "6db006392ebcfa6ce3cb5d21da8c8772eacfa388052e6e97bd5dd925734dd8bc"
+    },
+    {
+      "path": "config/lanminecraft/xaero-notifications.jar",
+      "sizeBytes": 5177,
+      "sha256": "338dfa724aabb3032031716d34becc4858295b4f32fef35947c7cfd21942279f"
     }
   ]
 }
